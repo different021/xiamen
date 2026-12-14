@@ -27,6 +27,7 @@
 
 - [day1.md](day1.md) ~ [day4.md](day4.md): 일자별 일정
 - [docs/index.html](docs/index.html): 여행 중 폰으로 보는 페이지 (GitHub Pages)
+- [docs/jeju/index.html](docs/jeju/index.html): 제주 부부여행 2027/1/2~1/7 일정 페이지 (사진, 지도 동선)
 - [food.md](food.md): 식당 후보, 메뉴 사전
 - [places.md](places.md): 장소별 중국어 이름, 택시/지도앱에 보여주기용
 - [massage.md](massage.md): 마사지·발마사지 후보, 주의할 점, 마사지 한마디

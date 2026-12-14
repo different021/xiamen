@@ -2,6 +2,7 @@
    - 페이지(index.html): 인터넷 먼저 시도, 4초 안에 안 오면 저장본을 보여줌 (중국 와이파이 대비)
    - 지도 라이브러리, 아이콘, 음식 사진: 저장본 먼저
    - 음식 사진 목록은 index.html에서 img/ 경로를 찾아 자동으로 저장하므로, 사진을 추가해도 이 파일을 고칠 필요 없음
+   - 하위 페이지(jeju/ 등)는 주소별로 따로 저장
    - 지도 타일은 저장하지 않음 (용량이 커서). 지도와 길찾기는 인터넷 필요 */
 const CACHE = 'xiamen-v1';
 const FONT_CACHE = 'xiamen-fonts-v1';
@@ -21,12 +22,13 @@ const CORE = [
   'vendor/leaflet/images/marker-shadow.png',
 ];
 
-async function cacheImagesFrom(html) {
+async function cacheImagesFrom(html, base) {
   const cache = await caches.open(CACHE);
   const paths = [...new Set(html.match(/img\/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)/g) || [])];
   await Promise.all(paths.map(async p => {
-    if (await cache.match(p)) return;
-    try { const r = await fetch(p); if (r.ok) await cache.put(p, r); } catch (e) {}
+    const u = new URL(p, base || self.location).href;
+    if (await cache.match(u)) return;
+    try { const r = await fetch(u); if (r.ok) await cache.put(u, r); } catch (e) {}
   }));
 }
 
@@ -56,21 +58,30 @@ self.addEventListener('activate', e => {
 
 function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)); }
 
+/* 페이지마다 따로 저장 (샤먼: index.html, 제주: jeju/index.html) */
+function pageKey(req) {
+  const u = new URL(req.url);
+  u.search = ''; u.hash = '';
+  if (u.pathname.endsWith('/')) u.pathname += 'index.html';
+  return u.href;
+}
+
 async function pageFirstNetwork(req, ev) {
   const cache = await caches.open(CACHE);
+  const key = pageKey(req);
   try {
     const res = await Promise.race([fetch(req), timeout(4000)]);
     if (res.ok) {
       const copy = res.clone();
       ev.waitUntil((async () => {
         const text = await copy.clone().text();
-        await cache.put('index.html', copy);
-        await cacheImagesFrom(text);
+        await cache.put(key, copy);
+        await cacheImagesFrom(text, key);
       })());
     }
     return res;
   } catch (e) {
-    return (await cache.match('index.html')) || (await cache.match('./')) || Response.error();
+    return (await cache.match(key)) || Response.error();
   }
 }
 

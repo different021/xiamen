@@ -1,0 +1,229 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 부부여행 1/2~1/7</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f4ef;color:#22262b;line-height:1.55}
+.hero{background:linear-gradient(135deg,#12355b,#1f6f8b);color:#fff;padding:28px 20px 22px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:2px 0;opacity:.92;font-size:14px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+.nav{position:sticky;top:0;z-index:1000;background:#f6f4efee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.nav button{flex:1 0 auto;border:2px solid var(--c);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;color:#22262b}
+.nav button b{display:block;color:var(--c);font-size:13px}.nav button span{font-size:12px}
+.nav button.on{background:var(--c);color:#fff}.nav button.on b{color:#fff}
+#mapAll{height:420px;border-radius:14px;margin:6px 0 4px;border:1px solid #d9d4c7}
+.legend{font-size:12px;color:#5b616a;margin-bottom:18px}
+.day{background:#fff;border-radius:16px;padding:18px;margin:22px 0;border-top:6px solid var(--c);box-shadow:0 1px 4px #0001;scroll-margin-top:70px}
+.day header{display:flex;gap:12px;align-items:center}.badge{background:var(--c);color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;white-space:nowrap}
+.day h2{margin:0;font-size:20px}.date{font-size:13px;color:#5b616a}
+.course{margin:12px 0 4px;padding:10px 12px;background:#f6f4ef;border-radius:10px;font-size:14px;font-weight:600}.course b{color:var(--c);margin-right:6px}
+.meta{font-size:12.5px;color:#5b616a;margin-bottom:10px}
+.daymap{height:300px;border-radius:12px;border:1px solid #d9d4c7;margin-bottom:14px}
+.stop{display:flex;gap:14px;align-items:stretch;border:1px solid #ece8dd;border-radius:12px;overflow:hidden;cursor:pointer}
+.stop:hover{border-color:var(--c)}
+.ph{position:relative;flex:0 0 42%;min-height:170px;background:#dfe5ea;display:block;color:#fff;text-decoration:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .credit{position:absolute;right:0;bottom:0;font-size:10px;background:#0008;padding:1px 6px;border-top-left-radius:6px}
+.ph .cap{position:absolute;left:0;top:0;font-size:11px;background:#000a;padding:2px 8px;border-bottom-right-radius:6px}
+.ph.none{display:flex;align-items:center;justify-content:center;color:#51606d;font-size:13px;background:repeating-linear-gradient(45deg,#e6ebef,#e6ebef 12px,#dde3e8 12px,#dde3e8 24px)}
+.info{padding:12px 14px 12px 0;flex:1}.top{display:flex;gap:8px;align-items:center;font-size:13px}
+.num{color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tm{font-weight:800}.dur{color:#5b616a}.info h4{margin:6px 0 4px;font-size:17px}.info p{margin:0;font-size:14px;color:#3d434b}
+.drive{font-size:12.5px;color:#5b616a;padding:6px 0 6px 14px;border-left:3px dotted #c9c3b4;margin-left:26px}
+.meals{list-style:none;margin:14px 0 0;padding:10px 12px;background:#fff8ee;border-radius:10px;font-size:13.5px}
+.meals li{margin:2px 0}.meals b{display:inline-block;min-width:44px;color:#b3541e}.meals span{color:#7a6f63}
+.note{font-size:13px;color:#3d434b;margin:10px 0 0}
+.pin{color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.box{background:#fff;border-radius:14px;padding:14px 18px;margin:18px 0;font-size:14px}.box h3{margin:0 0 6px;font-size:16px}.box ul{margin:0;padding-left:18px}
+@media(max-width:640px){.stop{flex-direction:column}.ph{flex-basis:auto;height:190px}.info{padding:0 14px 12px}#mapAll{height:320px}.daymap{height:240px}}
+@media print{.nav{display:none}.day{break-inside:avoid}}
+</style></head><body>
+<div class="hero"><div class="wrap" style="padding-bottom:0"><h1>제주 부부여행 6일</h1>
+<p>2027년 1월 2일(토) ~ 1월 7일(목) · 5박</p>
+<p>✈ 가는 편 KE1013 김포 07:35 → 제주 08:50 · 오는 편 KE1316 제주 19:40 → 김포 20:55 (2인 168,800원)</p>
+<p>🏨 제주시 1박 → 서귀포 3박 → 애월 1박</p></div></div>
+<div class="wrap">
+<div class="nav"><button data-d="0" class="on" style="--c:#12355b"><b>전체</b><span>지도</span></button><button data-d="1" style="--c:#e4572e"><b>DAY 1</b><span>1/2 (토)</span></button><button data-d="2" style="--c:#2a9d8f"><b>DAY 2</b><span>1/3 (일)</span></button><button data-d="3" style="--c:#f4a261"><b>DAY 3</b><span>1/4 (월)</span></button><button data-d="4" style="--c:#7b5ea7"><b>DAY 4</b><span>1/5 (화)</span></button><button data-d="5" style="--c:#3a86ff"><b>DAY 5</b><span>1/6 (수)</span></button><button data-d="6" style="--c:#d6336c"><b>DAY 6</b><span>1/7 (목)</span></button></div>
+<div id="mapAll"></div>
+<div class="legend">선은 실제 도로를 따라 그린 그날의 운전 동선이에요. 번호는 방문 순서, 집 모양은 숙소예요. 위의 DAY 버튼을 누르면 그날 동선만 보여요.</div>
+<section class="day" id="day1" style="--c:#e4572e">
+<header><div class="badge">DAY 1</div><div><div class="date">1/2 (토) · 숙박: 제주시 연동</div><h2>도착, 공항 앞바다와 동북 해안</h2></div></header>
+<div class="course"><b>코스</b> 이호테우 말등대 → 도두봉 → 함덕 서우봉 해변 → 스누피가든</div>
+<div class="meta">운전 약 80km · 1시간 41분</div>
+<div class="daymap" id="map1"></div>
+<div class="stops"><div class="drive">🚗 차로 8분 · 5km</div><div class="stop" data-day="1" data-i="1">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Iho_Tewoo_Beach_11.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/iho.jpg" alt="이호테우 말등대"><span class="cap">이호테우 해변</span><span class="credit">사진: Grapesurgeon · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#e4572e">1</span><span class="tm">09:40</span><span class="dur">40분</span></div>
+  <h4>이호테우 말등대</h4><p>빨간 말, 흰 말 모양 등대가 서 있는 해변. 공항에서 10분이라 도착하자마자 바다를 봐요.</p></div></div><div class="drive">🚗 차로 6분 · 2km</div><div class="stop" data-day="1" data-i="2">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Dodubong_03.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/dodu.jpg" alt="도두봉"><span class="credit">사진: Grapesurgeon · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#e4572e">2</span><span class="tm">10:30</span><span class="dur">40분</span></div>
+  <h4>도두봉</h4><p>10분이면 오르는 낮은 오름. 정상에서 활주로와 뜨고 내리는 비행기가 한눈에 보여요.</p></div></div><div class="drive">🚗 차로 29분 · 23km</div><div class="stop" data-day="1" data-i="3">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Jeju_Hamdeok_Beach.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/hamdeok.jpg" alt="함덕 서우봉 해변"><span class="credit">사진: Thddbwnd · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#e4572e">3</span><span class="tm">12:40</span><span class="dur">1시간</span></div>
+  <h4>함덕 서우봉 해변</h4><p>에메랄드빛 바다와 서우봉 산책로. 겨울에도 물색이 고와요.</p></div></div><div class="drive">🚗 차로 24분 · 19km</div><div class="stop" data-day="1" data-i="4">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+스누피가든" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#e4572e">4</span><span class="tm">14:20</span><span class="dur">1시간 30분</span></div>
+  <h4>스누피가든</h4><p>피너츠 테마의 야외 정원과 실내 전시관. 사진 찍을 곳이 많아요.</p></div></div><div class="drive">🚗 제주시 연동 숙소까지 34분 · 31km</div></div>
+<ul class="meals"><li><b>점심</b> 낭만보말칼국수 <span>보말칼국수, 보말죽 · 도두봉 다음 11:20쯤</span></li><li><b>저녁</b> 제주시 흑돼지 <span>흑돼지 구이</span></li><li><b>디저트</b> 티나케이크 제주시점 <span>케이크</span></li></ul>
+<p class="note">💡 07:35 비행기라 새벽에 움직여요. 스누피가든 뒤에는 숙소에서 쉬다가 저녁을 드세요.</p>
+</section><section class="day" id="day2" style="--c:#2a9d8f">
+<header><div class="badge">DAY 2</div><div><div class="date">1/3 (일) · 숙박: 서귀포 시내</div><h2>성산 일대, 동쪽 해안을 따라 서귀포로</h2></div></header>
+<div class="course"><b>코스</b> 비자림 → 성산일출봉 → 빛의 벙커 → 섭지코지 → 서귀포 매일올레시장</div>
+<div class="meta">운전 약 116km · 2시간 22분</div>
+<div class="daymap" id="map2"></div>
+<div class="stops"><div class="drive">🚗 차로 42분 · 37km</div><div class="stop" data-day="2" data-i="1">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EB%B9%84%EC%9E%90%EB%A6%BC_Jeju_Bijarim-cropped.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/bija.jpg" alt="비자림"><span class="credit">사진: TKostolany · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#2a9d8f">1</span><span class="tm">10:00</span><span class="dur">1시간</span></div>
+  <h4>비자림</h4><p>500~800년 된 비자나무 숲길. 겨울에도 푸르고 평탄해서 걷기 편해요.</p></div></div><div class="drive">🚗 차로 22분 · 19km</div><div class="stop" data-day="2" data-i="2">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/seongsan.jpg" alt="성산일출봉"><span class="credit">사진: Korea.net / Korean Culture and Informati · CC BY-SA 2.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#2a9d8f">2</span><span class="tm">11:40</span><span class="dur">1시간 20분</span></div>
+  <h4>성산일출봉</h4><p>유네스코 세계자연유산. 정상까지 왕복 50분 정도예요.</p></div></div><div class="drive">🚗 차로 12분 · 7km</div><div class="stop" data-day="2" data-i="3">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+빛의 벙커" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#2a9d8f">3</span><span class="tm">14:10</span><span class="dur">1시간</span></div>
+  <h4>빛의 벙커</h4><p>옛 통신 벙커를 통째로 쓰는 몰입형 미디어아트 전시. 실내라 날씨와 상관없어요.</p></div></div><div class="drive">🚗 차로 11분 · 6km</div><div class="stop" data-day="2" data-i="4">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:%EB%B0%94%EB%9E%8C%EC%9D%98_%EC%96%B8%EB%8D%95_%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80_3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/seopji.jpg" alt="섭지코지"><span class="credit">사진: SEUNGMIN WOO · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#2a9d8f">4</span><span class="tm">15:30</span><span class="dur">1시간</span></div>
+  <h4>섭지코지</h4><p>바다로 튀어나온 언덕 산책로. 안도 다다오가 지은 유민미술관도 안에 있어요.</p></div></div><div class="drive">🚗 차로 54분 · 46km</div><div class="stop" data-day="2" data-i="5">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_07.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/olle.jpg" alt="서귀포 매일올레시장"><span class="credit">사진: Seefooddiet · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#2a9d8f">5</span><span class="tm">18:10</span><span class="dur">1시간</span></div>
+  <h4>서귀포 매일올레시장</h4><p>서귀포 대표 시장. 저녁 먹고 구경하기 좋아요.</p></div></div><div class="drive">🚗 서귀포 숙소까지 1분 · 0km</div></div>
+<ul class="meals"><li><b>점심</b> 성산 일대 <span>갈치조림 또는 해물뚝배기</span></li><li><b>저녁</b> 천일만두 <span>만두 · 올레시장 옆</span></li></ul>
+<p class="note">💡 섭지코지에서 서귀포까지 차로 1시간쯤 걸려요.</p>
+</section><section class="day" id="day3" style="--c:#f4a261">
+<header><div class="badge">DAY 3</div><div><div class="date">1/4 (월) · 숙박: 서귀포 시내</div><h2>감귤과 동백, 서귀포 폭포</h2></div></header>
+<div class="course"><b>코스</b> 감귤박물관 → 휴애리 동백축제 → 쇠소깍 → 정방폭포 → 천지연폭포 야간</div>
+<div class="meta">운전 약 34km · 0시간 59분</div>
+<div class="daymap" id="map3"></div>
+<div class="stops"><div class="drive">🚗 차로 9분 · 6km</div><div class="stop" data-day="3" data-i="1">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Citrus_Museum_24.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/citrus.jpg" alt="감귤박물관"><span class="credit">사진: Bonnielou2013 · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#f4a261">1</span><span class="tm">09:40</span><span class="dur">1시간</span></div>
+  <h4>감귤박물관</h4><p>감귤의 역사와 세계 감귤 온실. 겨울 09:30~17:00, 입장료 1,500원.</p></div></div><div class="drive">🚗 차로 24분 · 10km</div><div class="stop" data-day="3" data-i="2">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+휴애리 동백축제" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#f4a261">2</span><span class="tm">11:00</span><span class="dur">1시간 30분</span></div>
+  <h4>휴애리 동백축제</h4><p>동백꽃이 가득한 정원. 감귤 따기 체험도 여기서 할 수 있어요.</p></div></div><div class="drive">🚗 차로 11분 · 7km</div><div class="stop" data-day="3" data-i="3">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Soesokkak,_Jeju_(%EC%A0%9C%EC%A3%BC_%EC%87%A0%EC%86%8C%EA%B9%8D)_-_panoramio.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/soesokkak.jpg" alt="쇠소깍"><span class="credit">사진: 골뱅이 · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#f4a261">3</span><span class="tm">14:30</span><span class="dur">50분</span></div>
+  <h4>쇠소깍</h4><p>민물과 바다가 만나는 에메랄드빛 계곡. 날씨가 좋으면 전통 나룻배를 타요.</p></div></div><div class="drive">🚗 차로 9분 · 7km</div><div class="stop" data-day="3" data-i="4">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Jeongbang_1_Jeju_Island_%EC%A0%9C%EC%A3%BC%EB%8F%84.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/jeongbang.jpg" alt="정방폭포"><span class="credit">사진: Justin De La Ornellas from China Town, H · CC BY 2.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#f4a261">4</span><span class="tm">15:40</span><span class="dur">40분</span></div>
+  <h4>정방폭포</h4><p>바다로 바로 떨어지는 폭포. 주차장에서 5분이에요.</p></div></div><div class="drive">🚗 차로 3분 · 2km</div><div class="stop" data-day="3" data-i="5">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall_at_night.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/cheonjiyeon.jpg" alt="천지연폭포 야간, 새연교"><span class="credit">사진: Yoo Chung · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#f4a261">5</span><span class="tm">19:30</span><span class="dur">1시간</span></div>
+  <h4>천지연폭포 야간, 새연교</h4><p>밤에 조명이 켜지는 폭포 산책로와 새연교 야경. 저녁 먹고 가요.</p></div></div><div class="drive">🚗 서귀포 숙소까지 3분 · 2km</div></div>
+<ul class="meals"><li><b>점심</b> 공천포식당 <span>전복물회, 전복죽 · 휴애리 다음 13:00쯤</span></li><li><b>저녁</b> 서귀포 시내 <span>자유</span></li></ul>
+<p class="note">💡 공천포식당 옆 위미 동백군락지는 시간이 남으면 들러요.</p>
+</section><section class="day" id="day4" style="--c:#7b5ea7">
+<header><div class="badge">DAY 4</div><div><div class="date">1/5 (화) · 숙박: 서귀포 시내</div><h2>서남쪽: 주상절리, 동백, 건축, 온천</h2></div></header>
+<div class="course"><b>코스</b> 중문 대포 주상절리 → 카멜리아힐 → 본태박물관 → 오설록 티뮤지엄 → 산방산 탄산온천</div>
+<div class="meta">운전 약 75km · 1시간 39분</div>
+<div class="daymap" id="map4"></div>
+<div class="stops"><div class="drive">🚗 차로 19분 · 15km</div><div class="stop" data-day="4" data-i="1">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/jusang.jpg" alt="중문 대포 주상절리"><span class="credit">사진: Bernard Gagnon · CC0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#7b5ea7">1</span><span class="tm">09:40</span><span class="dur">40분</span></div>
+  <h4>중문 대포 주상절리</h4><p>육각 기둥 모양 절벽에 파도가 부딪히는 해안이에요.</p></div></div><div class="drive">🚗 차로 15분 · 11km</div><div class="stop" data-day="4" data-i="2">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Thatching_House,_Camellia_Hill,_Jeju_(%EC%B4%88%EA%B0%80%EC%A7%91,_%EC%A0%9C%EC%A3%BC_%EC%B9%B4%EB%A9%9C%EB%A6%AC%EC%95%84%ED%9E%90)_-_panoramio.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/camellia.jpg" alt="카멜리아힐"><span class="cap">카멜리아힐 정원</span><span class="credit">사진: 골뱅이 · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#7b5ea7">2</span><span class="tm">10:50</span><span class="dur">1시간 20분</span></div>
+  <h4>카멜리아힐</h4><p>동백 수목원. 1월에 동백이 한창이에요.</p></div></div><div class="drive">🚗 차로 8분 · 4km</div><div class="stop" data-day="4" data-i="3">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:%EB%B3%B8%ED%83%9C%EB%B0%95%EB%AC%BC%EA%B4%80.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/bonte.jpg" alt="본태박물관, 방주교회"><span class="credit">사진: 김나롱 · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#7b5ea7">3</span><span class="tm">13:30</span><span class="dur">1시간</span></div>
+  <h4>본태박물관, 방주교회</h4><p>안도 다다오의 노출 콘크리트 박물관과, 물 위에 뜬 배 모양의 방주교회예요.</p></div></div><div class="drive">🚗 차로 16분 · 11km</div><div class="stop" data-day="4" data-i="4">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Osulloc_Tea_Museum_%26_Fields,_Jeju.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/osulloc.jpg" alt="오설록 티뮤지엄"><span class="credit">사진: Matt Kieffer · CC BY-SA 2.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#7b5ea7">4</span><span class="tm">14:50</span><span class="dur">1시간</span></div>
+  <h4>오설록 티뮤지엄</h4><p>겨울에도 푸른 녹차밭과 티 뮤지엄. 녹차 디저트가 유명해요.</p></div></div><div class="drive">🚗 차로 10분 · 7km</div><div class="stop" data-day="4" data-i="5">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Sanbangsan_(2025-01).jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/sanbang.jpg" alt="산방산 탄산온천"><span class="cap">산방산 (온천 노천탕에서 보이는 산)</span><span class="credit">사진: Sadopaul · CC BY 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#7b5ea7">5</span><span class="tm">16:20</span><span class="dur">2시간</span></div>
+  <h4>산방산 탄산온천</h4><p>산방산을 바라보는 노천탕이 있는 탄산 온천. 수영복이 필요해요.</p></div></div><div class="drive">🚗 서귀포 숙소까지 31분 · 26km</div></div>
+<ul class="meals"><li><b>점심</b> 안덕 일대 <span>고기국수 또는 흑돼지 돈가스</span></li><li><b>저녁</b> 서귀포 시내 <span>자유</span></li></ul>
+<p class="note">💡 대안: 눈꽃을 보고 싶으면 이날을 한라산 영실코스(윗세오름 왕복 4~5시간, 아이젠 필수)로 바꿔요.</p>
+</section><section class="day" id="day5" style="--c:#3a86ff">
+<header><div class="badge">DAY 5</div><div><div class="date">1/6 (수) · 숙박: 애월</div><h2>서쪽 해안을 따라 애월로</h2></div></header>
+<div class="course"><b>코스</b> 송악산 둘레길 → 신창 풍차해안도로 → 한림공원 → 9.81파크 → 새별오름 일몰</div>
+<div class="meta">운전 약 102km · 2시간 17분</div>
+<div class="daymap" id="map5"></div>
+<div class="stops"><div class="drive">🚗 차로 38분 · 31km</div><div class="stop" data-day="5" data-i="1">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Songaksan.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/songak.jpg" alt="송악산 둘레길"><span class="credit">사진: Lcarrion88 · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#3a86ff">1</span><span class="tm">10:00</span><span class="dur">1시간</span></div>
+  <h4>송악산 둘레길</h4><p>바다 절벽을 따라 걷는 길. 산방산, 형제섬, 마라도가 보여요.</p></div></div><div class="drive">🚗 차로 28분 · 23km</div><div class="stop" data-day="5" data-i="2">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Sinchang_Windmill_Coastal_Road_01.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/sinchang.jpg" alt="신창 풍차해안도로"><span class="credit">사진: Grapesurgeon · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#3a86ff">2</span><span class="tm">11:40</span><span class="dur">30분</span></div>
+  <h4>신창 풍차해안도로</h4><p>바다 위 풍력발전기 사이로 난 해안 드라이브 코스예요.</p></div></div><div class="drive">🚗 차로 12분 · 9km</div><div class="stop" data-day="5" data-i="3">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Hallim_Park_41.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/hallim.jpg" alt="한림공원, 협재해변"><span class="credit">사진: Grapesurgeon · CC BY-SA 4.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#3a86ff">3</span><span class="tm">13:30</span><span class="dur">1시간 30분</span></div>
+  <h4>한림공원, 협재해변</h4><p>1월에 수선화가 피는 공원과 용암동굴. 바로 앞이 비양도가 보이는 협재해변이에요.</p></div></div><div class="drive">🚗 차로 24분 · 18km</div><div class="stop" data-day="5" data-i="4">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+9.81파크" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#3a86ff">4</span><span class="tm">15:30</span><span class="dur">1시간 20분</span></div>
+  <h4>9.81파크</h4><p>엔진 없이 내리막을 달리는 카트 레이싱. 둘이 같이 타는 차도 있어요.</p></div></div><div class="drive">🚗 차로 12분 · 5km</div><div class="stop" data-day="5" data-i="5">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:%EC%83%88%EB%B3%84%EC%98%A4%EB%A6%84.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/saebyeol.jpg" alt="새별오름 일몰"><span class="credit">사진: HiHoHo · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#3a86ff">5</span><span class="tm">17:00</span><span class="dur">50분</span></div>
+  <h4>새별오름 일몰</h4><p>20분 오르면 서쪽 바다로 지는 해가 보여요. 일몰은 17:40쯤이에요.</p></div></div><div class="drive">🚗 애월 숙소까지 25분 · 16km</div></div>
+<ul class="meals"><li><b>점심</b> 협재 일대 <span>해물라면 또는 돈가스</span></li><li><b>저녁</b> 애월 <span>자유</span></li></ul>
+<p class="note">💡 바람이 센 날은 송악산을 줄이고 9.81파크 실내 시설에서 시간을 보내요.</p>
+</section><section class="day" id="day6" style="--c:#d6336c">
+<header><div class="badge">DAY 6</div><div><div class="date">1/7 (목) · 숙박: 19:40 귀국</div><h2>애월 산책, 전시, 시장 보고 귀국</h2></div></header>
+<div class="course"><b>코스</b> 한담해안산책로 → 아르떼뮤지엄 → 넥슨컴퓨터박물관 → 동문시장 → 사라봉 일몰</div>
+<div class="meta">운전 약 47km · 1시간 5분</div>
+<div class="daymap" id="map6"></div>
+<div class="stops"><div class="stop" data-day="6" data-i="1">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+한담해안산책로" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#d6336c">1</span><span class="tm">09:30</span><span class="dur">50분</span></div>
+  <h4>한담해안산책로</h4><p>애월 바다 바로 옆으로 난 산책길. 카페 거리와 붙어 있어요.</p></div></div><div class="drive">🚗 차로 18분 · 11km</div><div class="stop" data-day="6" data-i="2">
+  <a class="ph none" href="https://www.google.com/search?tbm=isch&q=제주+아르떼뮤지엄" target="_blank" rel="noopener"><span>사진 보기 ↗</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#d6336c">2</span><span class="tm">11:00</span><span class="dur">1시간 20분</span></div>
+  <h4>아르떼뮤지엄</h4><p>파도, 폭포, 꽃을 주제로 한 대형 미디어아트 전시관이에요.</p></div></div><div class="drive">🚗 차로 25분 · 20km</div><div class="stop" data-day="6" data-i="3">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Nexon_Computer_Museum.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/nexon.jpg" alt="넥슨컴퓨터박물관"><span class="credit">사진: Narnars0 · CC BY-SA 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#d6336c">3</span><span class="tm">13:40</span><span class="dur">1시간 20분</span></div>
+  <h4>넥슨컴퓨터박물관</h4><p>옛날 컴퓨터와 오락실 게임을 직접 해볼 수 있어요.</p></div></div><div class="drive">🚗 차로 9분 · 7km</div><div class="stop" data-day="6" data-i="4">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG" target="_blank" rel="noopener"><img loading="lazy" src="img/dongmun.jpg" alt="동문시장"><span class="credit">사진: thddbwnd · CC BY 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#d6336c">4</span><span class="tm">15:30</span><span class="dur">1시간</span></div>
+  <h4>동문시장</h4><p>기념품, 감귤, 오메기떡을 사기 좋은 제주시 대표 시장이에요.</p></div></div><div class="drive">🚗 차로 3분 · 2km</div><div class="stop" data-day="6" data-i="5">
+  <a class="ph" href="https://commons.wikimedia.org/wiki/File:Sarabong-gil,_Jeju-si,_Jeju-do,_South_Korea_-_panoramio.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/sarabong.jpg" alt="사라봉 일몰"><span class="credit">사진: song songroov · CC BY 3.0</span></a>
+  <div class="info"><div class="top"><span class="num" style="background:#d6336c">5</span><span class="tm">16:50</span><span class="dur">50분</span></div>
+  <h4>사라봉 일몰</h4><p>제주항과 바다가 내려다보이는 일몰 명소. 15분이면 올라요.</p></div></div><div class="drive">🚗 제주공항까지 9분 · 6km</div></div>
+<ul class="meals"><li><b>점심</b> 애월 또는 노형 <span>자유</span></li><li><b>저녁</b> 공항 <span>간단히</span></li></ul>
+<p class="note">💡 18:30까지 렌터카를 반납해요. 신수연은 위치를 알려주시면 이날이나 첫날에 넣을게요.</p>
+</section>
+<div class="box"><h3>알아두기</h3><ul>
+<li>시간은 여유를 둔 예상치예요. 운영시간과 휴무일은 가기 전에 확인하세요.</li>
+<li>1월 제주는 바람과 눈이 변수예요. 날씨가 나쁜 날은 빛의 벙커, 아르떼뮤지엄, 넥슨컴퓨터박물관 같은 실내를 먼저 가세요.</li>
+<li>숙소 위치는 지역 중심으로 표시했어요. 예약한 뒤에 실제 위치로 바꿀 수 있어요.</li>
+<li>사진 출처는 위키미디어 공용이고, 사진을 누르면 원본과 저작자 정보가 열려요.</li></ul></div>
+</div>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>
+const DAYS=[{"n": 1, "color": "#e4572e", "title": "도착, 공항 앞바다와 동북 해안", "date": "1/2 (토)", "pts": [{"k": "s", "name": "제주공항", "lat": 33.507, "lng": 126.493}, {"k": "1", "name": "이호테우 말등대", "lat": 33.4979, "lng": 126.453, "tm": "09:40"}, {"k": "2", "name": "도두봉", "lat": 33.508, "lng": 126.468, "tm": "10:30"}, {"k": "3", "name": "함덕 서우봉 해변", "lat": 33.5432, "lng": 126.6692, "tm": "12:40"}, {"k": "4", "name": "스누피가든", "lat": 33.4442, "lng": 126.7786, "tm": "14:20"}, {"k": "e", "name": "제주시 연동 숙소", "lat": 33.489, "lng": 126.493}], "geom": [[33.50666, 126.49317], [33.50456, 126.49078], [33.50279, 126.49186], [33.49363, 126.4762], [33.49535, 126.45445], [33.49615, 126.45528], [33.49743, 126.45345], [33.49615, 126.45528], [33.4997, 126.45938], [33.50153, 126.46633], [33.50368, 126.46587], [33.50515, 126.46734], [33.50773, 126.46656], [33.50515, 126.46734], [33.50368, 126.46587], [33.50094, 126.46631], [33.49939, 126.46448], [33.494, 126.4685], [33.4938, 126.49216], [33.49688, 126.49482], [33.50027, 126.50595], [33.49968, 126.52294], [33.50057, 126.52887], [33.50377, 126.53586], [33.50986, 126.5434], [33.51382, 126.55478], [33.5188, 126.56439], [33.51916, 126.5699], [33.5213, 126.5764], [33.52173, 126.59097], [33.52057, 126.59822], [33.52167, 126.60396], [33.52545, 126.60993], [33.52493, 126.61823], [33.52759, 126.63459], [33.53541, 126.63577], [33.54055, 126.64343], [33.54362, 126.65398], [33.54389, 126.65969], [33.54137, 126.66755], [33.54262, 126.6692], [33.54082, 126.67356], [33.53736, 126.67474], [33.53722, 126.67903], [33.53469, 126.68412], [33.53185, 126.68628], [33.52133, 126.68778], [33.51719, 126.68997], [33.51102, 126.70047], [33.51141, 126.7056], [33.50742, 126.70792], [33.50366, 126.70811], [33.48965, 126.7183], [33.49161, 126.72935], [33.48371, 126.74151], [33.48087, 126.7524], [33.4741, 126.76143], [33.4708, 126.77296], [33.47092, 126.77622], [33.46554, 126.77234], [33.45951, 126.7732], [33.45478, 126.77123], [33.45037, 126.76781], [33.44793, 126.764], [33.44359, 126.77847], [33.44812, 126.76418], [33.43579, 126.73612], [33.44812, 126.71943], [33.4508, 126.71125], [33.46717, 126.68993], [33.46997, 126.66941], [33.46972, 126.6554], [33.47109, 126.64462], [33.47462, 126.63888], [33.47838, 126.62764], [33.48324, 126.62244], [33.48485, 126.61684], [33.48428, 126.6097], [33.48635, 126.60173], [33.49773, 126.5794], [33.50739, 126.55625], [33.49234, 126.52973], [33.49361, 126.49673], [33.49004, 126.49653], [33.48922, 126.49301]]}, {"n": 2, "color": "#2a9d8f", "title": "성산 일대, 동쪽 해안을 따라 서귀포로", "date": "1/3 (일)", "pts": [{"k": "s", "name": "제주시 연동 숙소", "lat": 33.489, "lng": 126.493}, {"k": "1", "name": "비자림", "lat": 33.4905, "lng": 126.81, "tm": "10:00"}, {"k": "2", "name": "성산일출봉", "lat": 33.459, "lng": 126.942, "tm": "11:40"}, {"k": "3", "name": "빛의 벙커", "lat": 33.4398, "lng": 126.8992, "tm": "14:10"}, {"k": "4", "name": "섭지코지", "lat": 33.424, "lng": 126.93, "tm": "15:30"}, {"k": "5", "name": "서귀포 매일올레시장", "lat": 33.2497, "lng": 126.5636, "tm": "18:10"}, {"k": "e", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}], "geom": [[33.48922, 126.49301], [33.48955, 126.49686], [33.49361, 126.49673], [33.49234, 126.52973], [33.50739, 126.55625], [33.48635, 126.60173], [33.48318, 126.62227], [33.47831, 126.62752], [33.47109, 126.64438], [33.46707, 126.68993], [33.45065, 126.71131], [33.44815, 126.71918], [33.43579, 126.73612], [33.45029, 126.76772], [33.45813, 126.77295], [33.46687, 126.7729], [33.48752, 126.79209], [33.49463, 126.80503], [33.49448, 126.80913], [33.49129, 126.81056], [33.49902, 126.8135], [33.50746, 126.82585], [33.51668, 126.8332], [33.52889, 126.83948], [33.51829, 126.86039], [33.51749, 126.88315], [33.47054, 126.90276], [33.46524, 126.90854], [33.46876, 126.91761], [33.46864, 126.92871], [33.46249, 126.93623], [33.46336, 126.9335], [33.44817, 126.91851], [33.44717, 126.9125], [33.43485, 126.90956], [33.43228, 126.90305], [33.43416, 126.89879], [33.43684, 126.89437], [33.44064, 126.89772], [33.43684, 126.89437], [33.43228, 126.90305], [33.43446, 126.90595], [33.43639, 126.92267], [33.43012, 126.92616], [33.42745, 126.92343], [33.42405, 126.93008], [33.42745, 126.92343], [33.43012, 126.92616], [33.43654, 126.92262], [33.43485, 126.90956], [33.39916, 126.89469], [33.39008, 126.88849], [33.38332, 126.87756], [33.35793, 126.86346], [33.33632, 126.84146], [33.33013, 126.82273], [33.31076, 126.81612], [33.30687, 126.8047], [33.30722, 126.77653], [33.28922, 126.75023], [33.28277, 126.71654], [33.27673, 126.65525], [33.26472, 126.63843], [33.2635, 126.6228], [33.26058, 126.61824], [33.25839, 126.58873], [33.25485, 126.57709], [33.24847, 126.56972], [33.24933, 126.56372], [33.24996, 126.56266]]}, {"n": 3, "color": "#f4a261", "title": "감귤과 동백, 서귀포 폭포", "date": "1/4 (월)", "pts": [{"k": "s", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}, {"k": "1", "name": "감귤박물관", "lat": 33.2712, "lng": 126.608, "tm": "09:40"}, {"k": "2", "name": "휴애리 동백축제", "lat": 33.3086, "lng": 126.6343, "tm": "11:00"}, {"k": "3", "name": "쇠소깍", "lat": 33.2523, "lng": 126.6235, "tm": "14:30"}, {"k": "4", "name": "정방폭포", "lat": 33.2449, "lng": 126.5717, "tm": "15:40"}, {"k": "5", "name": "천지연폭포 야간, 새연교", "lat": 33.2469, "lng": 126.5545, "tm": "19:30"}, {"k": "e", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}], "geom": [[33.24996, 126.56266], [33.24941, 126.56154], [33.2532, 126.56134], [33.25452, 126.56765], [33.25479, 126.57701], [33.2651, 126.58496], [33.26753, 126.58545], [33.26826, 126.59183], [33.26894, 126.59292], [33.26764, 126.59756], [33.26746, 126.60227], [33.27026, 126.60421], [33.26997, 126.60816], [33.27144, 126.60806], [33.27409, 126.60838], [33.27695, 126.60578], [33.27867, 126.60702], [33.28594, 126.60855], [33.2884, 126.60634], [33.28979, 126.60628], [33.29175, 126.61104], [33.29472, 126.62303], [33.29355, 126.62358], [33.29346, 126.62507], [33.29711, 126.62466], [33.30362, 126.62665], [33.30517, 126.62786], [33.30552, 126.62923], [33.30771, 126.63161], [33.30843, 126.63348], [33.31006, 126.63433], [33.30982, 126.63601], [33.31062, 126.63611], [33.31086, 126.63684], [33.30984, 126.63728], [33.31014, 126.63902], [33.30848, 126.63959], [33.30606, 126.63989], [33.30516, 126.63857], [33.30341, 126.6388], [33.30516, 126.63857], [33.30606, 126.63989], [33.31011, 126.63904], [33.30984, 126.63728], [33.31086, 126.63684], [33.31062, 126.63611], [33.30982, 126.63601], [33.31006, 126.63433], [33.30907, 126.63399], [33.30915, 126.63348], [33.30073, 126.63192], [33.28671, 126.63458], [33.28548, 126.63448], [33.28453, 126.63292], [33.28351, 126.63245], [33.28341, 126.63135], [33.2739, 126.63141], [33.27111, 126.63047], [33.26815, 126.63051], [33.26463, 126.6287], [33.26001, 126.63029], [33.25846, 126.62598], [33.2584, 126.62353], [33.25517, 126.62261], [33.25219, 126.62316], [33.25073, 126.62164], [33.25066, 126.62], [33.24996, 126.61934], [33.25034, 126.61881], [33.25277, 126.6173], [33.25675, 126.61752], [33.25683, 126.61624], [33.26057, 126.61291], [33.26054, 126.60058], [33.25829, 126.58828], [33.25485, 126.57709], [33.25206, 126.57665], [33.25037, 126.57783], [33.2479, 126.57808], [33.24683, 126.57522], [33.24598, 126.57532], [33.24502, 126.57409], [33.24511, 126.57171], [33.24485, 126.56775], [33.24537, 126.56585], [33.24442, 126.5621], [33.24623, 126.5595], [33.2478, 126.55475], [33.24783, 126.55297], [33.25194, 126.55351], [33.25304, 126.56057], [33.25004, 126.56144], [33.24996, 126.56266]]}, {"n": 4, "color": "#7b5ea7", "title": "서남쪽: 주상절리, 동백, 건축, 온천", "date": "1/5 (화)", "pts": [{"k": "s", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}, {"k": "1", "name": "중문 대포 주상절리", "lat": 33.2377, "lng": 126.4252, "tm": "09:40"}, {"k": "2", "name": "카멜리아힐", "lat": 33.2898, "lng": 126.3702, "tm": "10:50"}, {"k": "3", "name": "본태박물관, 방주교회", "lat": 33.304, "lng": 126.3922, "tm": "13:30"}, {"k": "4", "name": "오설록 티뮤지엄", "lat": 33.3059, "lng": 126.2895, "tm": "14:50"}, {"k": "5", "name": "산방산 탄산온천", "lat": 33.258, "lng": 126.309, "tm": "16:20"}, {"k": "e", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}], "geom": [[33.24996, 126.56266], [33.24941, 126.56154], [33.25322, 126.56099], [33.25204, 126.55272], [33.25547, 126.54369], [33.25488, 126.54026], [33.24817, 126.53233], [33.24704, 126.52422], [33.24998, 126.50665], [33.25039, 126.48066], [33.25271, 126.47504], [33.25434, 126.45927], [33.251, 126.43546], [33.25137, 126.43135], [33.24598, 126.42904], [33.24321, 126.42472], [33.2404, 126.42775], [33.23818, 126.42604], [33.2404, 126.42775], [33.24288, 126.42538], [33.24449, 126.42707], [33.24866, 126.42377], [33.25167, 126.42539], [33.25727, 126.40792], [33.25931, 126.4029], [33.26215, 126.40061], [33.26425, 126.39292], [33.26502, 126.37158], [33.27754, 126.36109], [33.29003, 126.36761], [33.28981, 126.3702], [33.29022, 126.3677], [33.29651, 126.36993], [33.30704, 126.37739], [33.30716, 126.38514], [33.30421, 126.39205], [33.30459, 126.39324], [33.30258, 126.3933], [33.30711, 126.38533], [33.30706, 126.38149], [33.31124, 126.37658], [33.31124, 126.37098], [33.31394, 126.35685], [33.31034, 126.35103], [33.30952, 126.32646], [33.31045, 126.31798], [33.3053, 126.28956], [33.30482, 126.2882], [33.30186, 126.29254], [33.29129, 126.29744], [33.29066, 126.30168], [33.28835, 126.30276], [33.2817, 126.29995], [33.27982, 126.30236], [33.2707, 126.30528], [33.2563, 126.30457], [33.25631, 126.3069], [33.25815, 126.3056], [33.25751, 126.30857], [33.25631, 126.31102], [33.25058, 126.30821], [33.25045, 126.3291], [33.25748, 126.35171], [33.25977, 126.35568], [33.26198, 126.36828], [33.26512, 126.37251], [33.26405, 126.39335], [33.26208, 126.40055], [33.25934, 126.40273], [33.25798, 126.40628], [33.25898, 126.42523], [33.25247, 126.44403], [33.25281, 126.45333], [33.25423, 126.45945], [33.25259, 126.47501], [33.25026, 126.48064], [33.24986, 126.50663], [33.24693, 126.52417], [33.24807, 126.53239], [33.25479, 126.54035], [33.25535, 126.54369], [33.25193, 126.5527], [33.25304, 126.56057], [33.25004, 126.56144], [33.24996, 126.56266]]}, {"n": 5, "color": "#3a86ff", "title": "서쪽 해안을 따라 애월로", "date": "1/6 (수)", "pts": [{"k": "s", "name": "서귀포 숙소", "lat": 33.25, "lng": 126.563}, {"k": "1", "name": "송악산 둘레길", "lat": 33.205, "lng": 126.29, "tm": "10:00"}, {"k": "2", "name": "신창 풍차해안도로", "lat": 33.344, "lng": 126.1745, "tm": "11:40"}, {"k": "3", "name": "한림공원, 협재해변", "lat": 33.3895, "lng": 126.2393, "tm": "13:30"}, {"k": "4", "name": "9.81파크", "lat": 33.3897, "lng": 126.3662, "tm": "15:30"}, {"k": "5", "name": "새별오름 일몰", "lat": 33.3662, "lng": 126.3575, "tm": "17:00"}, {"k": "e", "name": "애월 숙소", "lat": 33.462, "lng": 126.311}], "geom": [[33.24996, 126.56266], [33.25322, 126.56099], [33.25204, 126.55272], [33.25547, 126.54369], [33.24817, 126.53233], [33.24704, 126.52422], [33.24998, 126.50665], [33.25039, 126.48066], [33.25435, 126.45942], [33.25247, 126.44403], [33.25904, 126.42523], [33.25804, 126.40629], [33.26425, 126.39292], [33.26515, 126.37208], [33.26197, 126.36799], [33.25992, 126.35585], [33.25162, 126.33371], [33.24997, 126.33525], [33.2467, 126.33228], [33.23485, 126.30824], [33.22823, 126.30758], [33.22696, 126.30125], [33.22229, 126.29483], [33.21445, 126.29405], [33.20515, 126.28913], [33.20864, 126.28958], [33.22138, 126.26563], [33.22615, 126.26465], [33.2294, 126.24842], [33.23532, 126.23585], [33.24087, 126.23307], [33.24941, 126.21857], [33.26295, 126.20569], [33.27006, 126.19079], [33.29183, 126.18356], [33.30703, 126.18564], [33.31863, 126.17835], [33.3451, 126.18264], [33.34604, 126.18017], [33.34312, 126.17479], [33.34605, 126.18033], [33.34324, 126.18276], [33.36031, 126.19057], [33.37234, 126.20927], [33.37851, 126.22611], [33.38594, 126.22609], [33.39091, 126.23797], [33.40401, 126.25285], [33.40546, 126.26034], [33.41234, 126.26873], [33.41843, 126.26801], [33.42257, 126.28114], [33.41799, 126.29253], [33.41786, 126.30744], [33.43447, 126.32425], [33.41441, 126.34512], [33.40561, 126.36084], [33.39644, 126.36765], [33.39274, 126.369], [33.39086, 126.36673], [33.39126, 126.36486], [33.39274, 126.369], [33.38816, 126.37265], [33.36771, 126.36803], [33.36109, 126.36419], [33.36442, 126.3594], [33.36131, 126.34745], [33.35836, 126.34819], [33.36625, 126.33441], [33.39348, 126.30881], [33.40431, 126.30558], [33.41712, 126.2965], [33.42963, 126.29847], [33.44408, 126.29559], [33.44539, 126.3043], [33.44861, 126.30799], [33.46225, 126.31256], [33.46189, 126.31077]]}, {"n": 6, "color": "#d6336c", "title": "애월 산책, 전시, 시장 보고 귀국", "date": "1/7 (목)", "pts": [{"k": "s", "name": "애월 숙소", "lat": 33.462, "lng": 126.311}, {"k": "1", "name": "한담해안산책로", "lat": 33.461, "lng": 126.3105, "tm": "09:30"}, {"k": "2", "name": "아르떼뮤지엄", "lat": 33.3966, "lng": 126.3452, "tm": "11:00"}, {"k": "3", "name": "넥슨컴퓨터박물관", "lat": 33.472, "lng": 126.486, "tm": "13:40"}, {"k": "4", "name": "동문시장", "lat": 33.5118, "lng": 126.5262, "tm": "15:30"}, {"k": "5", "name": "사라봉 일몰", "lat": 33.5172, "lng": 126.544, "tm": "16:50"}, {"k": "e", "name": "제주공항", "lat": 33.507, "lng": 126.493}], "geom": [[33.46189, 126.31077], [33.461, 126.31049], [33.4601, 126.31104], [33.46219, 126.31051], [33.46225, 126.31256], [33.46374, 126.31417], [33.46439, 126.32035], [33.459, 126.32183], [33.45175, 126.32839], [33.44302, 126.33833], [33.43498, 126.34392], [33.42943, 126.35231], [33.42467, 126.35153], [33.4205, 126.34905], [33.41453, 126.34229], [33.40512, 126.33738], [33.40189, 126.33885], [33.40142, 126.34168], [33.39745, 126.34601], [33.39604, 126.34386], [33.39653, 126.3453], [33.39776, 126.34578], [33.40142, 126.34168], [33.40189, 126.33885], [33.40512, 126.33738], [33.41453, 126.34229], [33.41975, 126.34837], [33.42467, 126.35153], [33.43185, 126.35263], [33.43485, 126.35468], [33.4378, 126.36221], [33.43729, 126.37245], [33.44121, 126.37735], [33.44264, 126.38262], [33.44342, 126.40413], [33.44204, 126.40825], [33.44477, 126.41061], [33.44697, 126.41849], [33.44633, 126.43021], [33.44336, 126.43194], [33.45768, 126.44395], [33.46247, 126.45083], [33.46342, 126.45493], [33.46515, 126.45647], [33.46396, 126.48492], [33.47138, 126.48463], [33.4716, 126.48609], [33.48359, 126.49641], [33.49756, 126.497], [33.50027, 126.50595], [33.50003, 126.51276], [33.50454, 126.51301], [33.50853, 126.51634], [33.50939, 126.52327], [33.51137, 126.52437], [33.51178, 126.52629], [33.51578, 126.54397], [33.51618, 126.54765], [33.51234, 126.54767], [33.51419, 126.53839], [33.51297, 126.52059], [33.50912, 126.51049], [33.50401, 126.50611], [33.50666, 126.49317]]}];
+const tiles=()=>L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'});
+const pin=(t,c)=>L.divIcon({className:'',html:`<div class="pin" style="background:${c}">${t}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+function draw(map,d,labelDay){
+  const g=L.featureGroup();
+  const line=d.geom.length?d.geom:d.pts.map(p=>[p.lat,p.lng]);
+  L.polyline(line,{color:'#fff',weight:8,opacity:.9}).addTo(g);
+  L.polyline(line,{color:d.color,weight:4.5,opacity:.95}).addTo(g);
+  d.markers={};
+  d.pts.forEach(p=>{
+    const isStay=p.k==='s'||p.k==='e';
+    const txt=isStay?(p.name.includes('공항')?'✈':'🏠'):p.k;
+    const m=L.marker([p.lat,p.lng],{icon:pin(txt,isStay?'#22262b':d.color),zIndexOffset:isStay?0:500})
+      .bindPopup(`<b>${labelDay?'DAY '+d.n+' · ':''}${isStay?'':p.k+'. '}${p.name}</b>${p.tm?'<br>'+p.tm:''}`).addTo(g);
+    if(!isStay)d.markers[p.k]=m;
+  });
+  g.addTo(map);return g;
+}
+const all=L.map('mapAll',{scrollWheelZoom:false,zoomSnap:0.25});tiles().addTo(all);
+const groups={};DAYS.forEach(d=>groups[d.n]=draw(all,{...d},true));
+const fitAll=()=>all.fitBounds(L.featureGroup(Object.values(groups)).getBounds().pad(.05));fitAll();
+const dayMaps={};
+DAYS.forEach(d=>{const m=L.map('map'+d.n,{scrollWheelZoom:false,zoomSnap:0.25});tiles().addTo(m);const g=draw(m,d,false);m.fitBounds(g.getBounds().pad(.12));dayMaps[d.n]={m,d};});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const n=+b.dataset.d;
+  Object.entries(groups).forEach(([k,g])=>{(n===0||+k===n)?g.addTo(all):all.removeLayer(g);});
+  if(n===0){fitAll();window.scrollTo({top:0,behavior:'smooth'});}
+  else{all.fitBounds(groups[n].getBounds().pad(.12));document.getElementById('day'+n).scrollIntoView({behavior:'smooth'});}
+});
+document.querySelectorAll('.stop').forEach(s=>s.onclick=e=>{
+  if(e.target.closest('a'))return;
+  const {m,d}=dayMaps[s.dataset.day];const mk=d.markers[s.dataset.i];
+  m.setView(mk.getLatLng(),13);mk.openPopup();
+  document.getElementById('map'+s.dataset.day).scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script></body></html>
